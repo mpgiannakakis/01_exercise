@@ -1,0 +1,59 @@
+---
+title: "Reproducible report on exercise 1"
+author: "Michail Panagiotis Giannakakis"
+format: html
+editor: visual
+date: "`r date()`"
+---
+
+## Introduction
+
+In Guinea, Liberia, and Sierra Leone, there was an outbreak of **Ebola Virus Disease**. In this report, we would like to present the cumulative *confirmed* **Ebola Virus** cases which occurred prior to March 31, 2015.
+
+## Running Code for the plot depicting the cumulative confirmed cases of **Ebola Virus Disease** in Guinea, Liberia, and Sierra Leone until March 31, 2015
+
+The following code was developed to graphically present the aforementioned cases.
+
+```{r}
+# load libraries
+library(dplyr)
+library(lubridate)
+library(readr)
+library(here)
+
+# read Ebola data
+data_ebola <- read_csv(here("data/raw/ebola.csv"))
+```
+
+```{r}
+# sort data_ebola by date
+data_ebola <- data_ebola %>% arrange(Date)
+
+data_ebola
+
+# filter data_ebola: cumulative number of confirmed cases in Guinea, 
+# Liberia and Sierra Leone before 31 March 2015 
+data_ebola_cum_cases <- data_ebola %>% 
+  select(date = Date, country = Country, cum_conf_cases = Cum_conf_cases) %>% 
+  filter(date <= ymd("2015-03-31") & 
+           (country == "Guinea" | country ==  "Liberia" | country == "Sierra Leone"))
+
+data_ebola_cum_cases
+
+library(ggplot2)
+
+ggplot_ebola_cum_cases_point <- ggplot(data = data_ebola_cum_cases,
+                                 mapping = aes(x = date, y = cum_conf_cases)) + 
+  geom_point()
+
+ggplot_ebola_cum_cases_point
+```
+
+You can add options to executable code like this
+
+```{r}
+#| echo: false
+2 * 2
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).
