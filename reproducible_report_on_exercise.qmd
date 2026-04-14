@@ -8,7 +8,7 @@ date: "`r date()`"
 
 ## Introduction
 
-In Guinea, Liberia, and Sierra Leone, there was an outbreak of **Ebola Virus Disease**. In this report, we would like to present the cumulative *confirmed* **Ebola Virus** cases which occurred prior to March 31, 2015.
+In Guinea, Liberia, and Sierra Leone, there was an outbreaaaaaaaak of **Ebola Virus Disease**. In this report, we would like to present the cumulative *confirmed* **Ebola Virus** cases which occurred prior to March 31, 2015.
 
 ## Running Code for the plot depicting the cumulative confirmed cases of **Ebola Virus Disease** in Guinea, Liberia, and Sierra Leone until March 31, 2015
 
